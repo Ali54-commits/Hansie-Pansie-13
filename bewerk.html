@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Bewerk</title><link rel="stylesheet" href="style.css"></head><body><nav>
+<a class="brand" href="index.html">HANSIE PANSIE</a>
+<a href="index.html">Home</a>
+<a href="strips.html">Strips</a>
+<a href="moppen.html">Top 10</a>
+<a href="nieuws.html">Nieuws</a>
+<a href="archief.html">Archief</a>
+<a href="kalender.html">Kalender</a>
+<a href="hall.html">Hall of Fame</a>
+<a href="wereld.html">Wereld</a>
+<a class="admin" href="bewerk.html">Bewerk</a>
+</nav>
+<main class="page editor">
+<span class="label">Alleen makers</span><h1>Bewerk website</h1>
+<section id="login" class="box"><input id="pw" type="password" placeholder="Wachtwoord"><button onclick="login()">Open editor</button><p>Wachtwoord: hansie</p></section>
+<section id="edit" class="hidden">
+<div class="box"><h2>Populairste strip van de maand</h2><div id="popEdit"></div><button onclick="savePop()">Opslaan</button></div>
+<div class="box"><h2>Top 10 moppen</h2><div id="mopEdit"></div><button onclick="saveMoppen()">Opslaan</button></div>
+<div class="box"><h2>Strips</h2><div id="stripEdit"></div><button onclick="saveCards('strips',3)">Opslaan</button></div>
+<div class="box"><h2>Nieuws</h2><div id="nieuwsEdit"></div><button onclick="saveCards('nieuws',3)">Opslaan</button></div>
+<div class="box"><h2>Striparchief</h2><div id="archiefEdit"></div><button onclick="saveCards('archief',2)">Opslaan</button></div>
+<div class="box"><h2>Kalender</h2><div id="kalenderEdit"></div><button onclick="saveCards('kalender',2)">Opslaan</button></div>
+<div class="box"><h2>Hall of Fame</h2><div id="hallEdit"></div><button onclick="saveCards('hall',3)">Opslaan</button></div>
+<div class="box"><h2>Hansie Pansie Wereld</h2><div id="wereldEdit"></div><button onclick="saveCards('wereld',3)">Opslaan</button></div>
+</section></main>
+<footer>Hansie Pansie — officiële fansite</footer><script>
+const defaults={
+moppen:["Ik ben niet lui. Ik sta op energiebesparing.","Waarom is een wiskundeboek somber? Omdat het vol problemen staat.","Mijn huiswerk is op vakantie.","Ik kom niet te laat, de les begint te vroeg.","Mijn kamer is opgeruimd: alles ligt onder mijn bed.","Waarom praat de computer zacht? Stille modus.","Nul punten? Mooi rond getal.","Mijn agenda zit vol, dus ik deed hem dicht.","Ik heb niet gespiekt. Mijn ogen gingen wandelen.","Sporten is gezond, daarom kijk ik ernaar."],
+strips:[{titel:"De Grote Pauzeknop",tekst:"Hansie noemt niets doen een talent.",img:""},{titel:"Het Lege Huiswerk",tekst:"Een excuus dat bijna slim klinkt.",img:""},{titel:"Opa Hansie Weet Raad",tekst:"Raad waar niemand om vroeg.",img:""}],
+nieuws:[{datum:"Juni 2026",titel:"Nieuwe website",tekst:"De Hansie Pansie-site is vrolijker en professioneler geworden."},{datum:"Binnenkort",titel:"Nieuwe strips",tekst:"Er komen nieuwe verhalen aan."},{datum:"Maandelijks",titel:"Top 10",tekst:"De moppen worden aangepast."}],
+archief:[{jaar:"2026",titel:"Hansie Pansie 1",tekst:"Het eerste grote grappenboek."},{jaar:"2026",titel:"De Grote Pauzeknop",tekst:"Een korte strip over niets doen."}],
+kalender:[{datum:"1 juli",titel:"Nieuwe Top 10",tekst:"De moppenlijst wordt aangepast."},{datum:"15 juli",titel:"Nieuwe strip",tekst:"Een nieuwe Hansie Pansie-strip verschijnt."}],
+hall:[{plek:"1",titel:"De Grote Pauzeknop",tekst:"Populairste strip tot nu toe."},{plek:"2",titel:"Het Lege Huiswerk",tekst:"Beste schoolgrap."},{plek:"3",titel:"Opa Hansie",tekst:"Beste personage."}],
+wereld:[{plek:"School",tekst:"Hier gebeuren de meeste domme ideeën."},{plek:"Huis van Hansie",tekst:"De plek voor flauwe moppen."},{plek:"Frituur",tekst:"Hansie denkt hier het best na."}],
+populair:{titel:"De Grote Pauzeknop",tekst:"De populairste strip van deze maand.",img:"",link:"strips.html"}
+};
+function getData(k){return JSON.parse(localStorage.getItem("hp_"+k)||JSON.stringify(defaults[k]));}
+function setData(k,v){localStorage.setItem("hp_"+k,JSON.stringify(v));}
+</script><script>
+function login(){if(document.getElementById("pw").value==="hansie"){document.getElementById("login").classList.add("hidden");document.getElementById("edit").classList.remove("hidden");load();}else alert("Fout wachtwoord")}
+function load(){
+ let p=getData("populair");popEdit.innerHTML=`<label>Titel</label><input id="pt" value="${p.titel}"><label>Tekst</label><textarea id="px">${p.tekst}</textarea><label>Afbeelding</label><input id="pi" value="${p.img}" placeholder="strip.png"><label>Link</label><input id="pl" value="${p.link}">`;
+ let m=getData("moppen");mopEdit.innerHTML=m.map((x,i)=>`<label>Mop ${i+1}</label><textarea id="mop${i}">${x}</textarea>`).join("");
+ loadCards("strips",3);loadCards("nieuws",3);loadCards("archief",2);loadCards("kalender",2);loadCards("hall",3);loadCards("wereld",3);
+}
+function loadCards(k,n){let d=getData(k);document.getElementById(k+"Edit").innerHTML=d.map((x,i)=>`<div class="edititem"><h3>${k} ${i+1}</h3><label>Datum/Jaar/Plek</label><input id="${k}a${i}" value="${x.datum||x.jaar||x.plek||x.plaats||""}"><label>Titel</label><input id="${k}t${i}" value="${x.titel||x.plek||""}"><label>Tekst</label><textarea id="${k}x${i}">${x.tekst||x.beschrijving||""}</textarea><label>Afbeelding</label><input id="${k}i${i}" value="${x.img||x.afbeelding||""}" placeholder="afbeelding.png"></div>`).join("");}
+function savePop(){setData("populair",{titel:pt.value,tekst:px.value,img:pi.value,link:pl.value});alert("Opgeslagen")}
+function saveMoppen(){let a=[];for(let i=0;i<10;i++)a.push(document.getElementById("mop"+i).value);setData("moppen",a);alert("Opgeslagen")}
+function saveCards(k,n){let a=[];for(let i=0;i<n;i++)a.push({datum:document.getElementById(k+"a"+i).value,titel:document.getElementById(k+"t"+i).value,tekst:document.getElementById(k+"x"+i).value,img:document.getElementById(k+"i"+i).value});setData(k,a);alert("Opgeslagen")}
+</script></body></html>

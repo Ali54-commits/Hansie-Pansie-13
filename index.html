@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Hansie Pansie</title><link rel="stylesheet" href="style.css"></head><body><nav>
+<a class="brand" href="index.html">HANSIE PANSIE</a>
+<a href="index.html">Home</a>
+<a href="strips.html">Strips</a>
+<a href="moppen.html">Top 10</a>
+<a href="nieuws.html">Nieuws</a>
+<a href="archief.html">Archief</a>
+<a href="kalender.html">Kalender</a>
+<a href="hall.html">Hall of Fame</a>
+<a href="wereld.html">Wereld</a>
+<a class="admin" href="bewerk.html">Bewerk</a>
+</nav>
+<header class="hero">
+  <div>
+    <span class="label">Officiële fansite</span>
+    <h1>Hansie<br>Pansie</h1>
+    <p class="lead">Welkom bij Hansie Pansie: strips, flauwe moppen en domme ideeën.</p>
+    <a class="btn" href="strips.html">Lees strips</a><a class="btn blue" href="moppen.html">Top 10 moppen</a>
+  </div>
+  <div class="heroImage">
+    <img src="hansie-home.svg" alt="Hansie Pansie">
+  </div>
+</header>
+<main class="page">
+  <section class="peekZone">
+    <div class="peeker peekerLeft">HP</div>
+    <div class="peeker peekerRight">HP</div>
+    <h2>Nieuwe dingen op de site</h2>
+    <p>Hansie komt soms stiekem om het hoekje piepen, zonder dat de site kinderachtig wordt.</p>
+  </section>
+  <section class="spotlight" id="populair"></section>
+  <section class="grid">
+    <article><h2>Striparchief</h2><p>Bekijk oude en nieuwe strips.</p></article>
+    <article><h2>Kalender</h2><p>Wanneer komt er iets nieuws?</p></article>
+    <article><h2>Hansie Wereld</h2><p>Ontdek de locaties uit de strips.</p></article>
+  </section>
+</main>
+<footer>Hansie Pansie — officiële fansite</footer><script>
+const defaults={
+moppen:["Ik ben niet lui. Ik sta op energiebesparing.","Waarom is een wiskundeboek somber? Omdat het vol problemen staat.","Mijn huiswerk is op vakantie.","Ik kom niet te laat, de les begint te vroeg.","Mijn kamer is opgeruimd: alles ligt onder mijn bed.","Waarom praat de computer zacht? Stille modus.","Nul punten? Mooi rond getal.","Mijn agenda zit vol, dus ik deed hem dicht.","Ik heb niet gespiekt. Mijn ogen gingen wandelen.","Sporten is gezond, daarom kijk ik ernaar."],
+strips:[{titel:"De Grote Pauzeknop",tekst:"Hansie noemt niets doen een talent.",img:""},{titel:"Het Lege Huiswerk",tekst:"Een excuus dat bijna slim klinkt.",img:""},{titel:"Opa Hansie Weet Raad",tekst:"Raad waar niemand om vroeg.",img:""}],
+nieuws:[{datum:"Juni 2026",titel:"Nieuwe website",tekst:"De Hansie Pansie-site is vrolijker en professioneler geworden."},{datum:"Binnenkort",titel:"Nieuwe strips",tekst:"Er komen nieuwe verhalen aan."},{datum:"Maandelijks",titel:"Top 10",tekst:"De moppen worden aangepast."}],
+archief:[{jaar:"2026",titel:"Hansie Pansie 1",tekst:"Het eerste grote grappenboek."},{jaar:"2026",titel:"De Grote Pauzeknop",tekst:"Een korte strip over niets doen."}],
+kalender:[{datum:"1 juli",titel:"Nieuwe Top 10",tekst:"De moppenlijst wordt aangepast."},{datum:"15 juli",titel:"Nieuwe strip",tekst:"Een nieuwe Hansie Pansie-strip verschijnt."}],
+hall:[{plek:"1",titel:"De Grote Pauzeknop",tekst:"Populairste strip tot nu toe."},{plek:"2",titel:"Het Lege Huiswerk",tekst:"Beste schoolgrap."},{plek:"3",titel:"Opa Hansie",tekst:"Beste personage."}],
+wereld:[{plek:"School",tekst:"Hier gebeuren de meeste domme ideeën."},{plek:"Huis van Hansie",tekst:"De plek voor flauwe moppen."},{plek:"Frituur",tekst:"Hansie denkt hier het best na."}],
+populair:{titel:"De Grote Pauzeknop",tekst:"De populairste strip van deze maand.",img:"",link:"strips.html"}
+};
+function getData(k){return JSON.parse(localStorage.getItem("hp_"+k)||JSON.stringify(defaults[k]));}
+function setData(k,v){localStorage.setItem("hp_"+k,JSON.stringify(v));}
+</script><script>
+const p=getData("populair");
+document.getElementById("populair").innerHTML=`<div class="mini">${p.img?`<img src="${p.img}">`:"🥇"}</div><div><span class="label">Populairste strip van de maand</span><h2>${p.titel}</h2><p>${p.tekst}</p><a class="btn" href="${p.link}">Lees nu</a></div>`;
+</script></body></html>
